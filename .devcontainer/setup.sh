@@ -6,6 +6,7 @@ MODEL="${EGENT_LOCAL_MODEL:-qwen3:8b}"
 
 if ! command -v ollama >/dev/null; then
   echo "▶ Installing Ollama…"
+  command -v zstd >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq zstd >/dev/null; }
   curl -fsSL https://ollama.com/install.sh | sh
 fi
 
