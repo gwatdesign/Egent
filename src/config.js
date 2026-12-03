@@ -34,6 +34,7 @@ export function loadConfig(overrides = {}) {
     apiKey: g('API_KEY', provider === 'anthropic' ? (process.env.ANTHROPIC_API_KEY || '') : (process.env.OPENAI_API_KEY || '')),
     baseUrl: String(g('BASE_URL', '')).replace(/\/+$/, ''),
     maxTokens: parseInt(g('MAX_TOKENS', '16000'), 10) || 16000,
+    think: /^(1|true|on|yes)$/i.test(String(g('THINK', ''))),
     contextLimit: parseInt(g('CONTEXT_LIMIT', '160000'), 10) || 160000,
     mode: g('MODE', 'ask'),
     port: parseInt(g('PORT', '3737'), 10) || 3737,
