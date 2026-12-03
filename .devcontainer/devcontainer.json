@@ -1,0 +1,14 @@
+{
+  "name": "Egent (local AI, no API)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "hostRequirements": { "cpus": 4, "memory": "16gb" },
+  "containerEnv": {
+    "OLLAMA_CONTEXT_LENGTH": "32768",
+    "OLLAMA_KEEP_ALIVE": "-1",
+    "EGENT_LOCAL_MODEL": "qwen3:8b"
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [3737],
+  "portsAttributes": { "3737": { "label": "Egent panel", "onAutoForward": "openBrowser" } }
+}
