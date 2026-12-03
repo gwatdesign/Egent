@@ -9,7 +9,7 @@ export function openaiProvider(cfg) {
     async stream({ system, messages, tools, model, maxTokens, signal, onText, onRetry }) {
       const body = {
         model: model || cfg.model,
-        messages: [{ role: 'system', content: system }, ...toWire(messages)],
+        messages: [{ role: 'system', content: system + (/qwen3/i.test(model || cfg.model) && cfg.think !== true ? '\n/no_think' : '') }, ...toWire(messages)],
         stream: true,
         max_tokens: maxTokens || cfg.maxTokens,
       };
