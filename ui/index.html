@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Egent · یاسین خودرو</title>
+<style>
+@font-face{font-family:Peyda;src:local("Peyda Medium"),url(/fonts/Peyda-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Peyda;src:local("Peyda Bold"),url(/fonts/Peyda-Bold.woff2) format("woff2");font-weight:700}
+:root{--bg:#0b0f1a;--panel:#111727;--panel2:#161d31;--line:#232c45;--text:#e8ebf3;--mute:#8c94ab;--gold:#e2b45a;--gold2:#f4cf83;--ok:#4cc38a;--bad:#ef5f6b;--user:#1d2742}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.85 Peyda,Vazirmatn,"Segoe UI",Tahoma,sans-serif;display:flex;overflow:hidden}
+button,select,textarea,input{font:inherit;color:inherit}
+a{color:var(--gold2)}
+.side{width:270px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0;transition:margin .25s}
+.brand{padding:18px 18px 10px;display:flex;align-items:center;gap:10px}
+.brand b{font-size:21px;letter-spacing:.5px;color:var(--gold2);font-family:Inter,Arial,sans-serif}
+.brand span{color:var(--mute);font-size:13px}
+.newbtn{margin:6px 14px 12px;padding:10px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(180deg,#2a2514,#1b1810);color:var(--gold2);cursor:pointer;font-weight:700}
+.newbtn:hover{filter:brightness(1.15)}
+.sess{flex:1;overflow:auto;padding:0 8px 12px}
+.si{padding:9px 12px;border-radius:10px;cursor:pointer;color:#c5cad8;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.si:hover{background:var(--panel2)}.si.on{background:#1f2740;color:#fff}
+.si>span:not(.dot):not(.x){overflow:hidden;text-overflow:ellipsis}
+.si .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulse 1s infinite}
+.si .x{margin-right:auto;opacity:0;color:var(--mute);padding:0 4px}.si:hover .x{opacity:1}
+.sidefoot{padding:12px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);line-height:1.9}
+.sidefoot i{font-style:normal;color:var(--text)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--line);background:rgba(11,15,26,.85);backdrop-filter:blur(8px)}
+.top h1{font-size:16px;margin:0;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.burger{display:none;background:none;border:0;font-size:22px;cursor:pointer}
+.pill:empty{display:none}
+.pill{font-size:12.5px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:5px 8px;cursor:pointer}
+.chat{flex:1;overflow:auto;padding:22px 0 140px;scroll-behavior:smooth}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.msg{margin:14px 0;display:flex}
+.msg.user{justify-content:flex-start}
+.msg.user .bub{background:var(--user);border:1px solid #2b3860;border-radius:16px 16px 16px 4px;padding:10px 15px;max-width:85%;white-space:pre-wrap;word-break:break-word}
+.msg.ai .bub{width:100%;word-break:break-word}
+.bub p{margin:.35em 0}.bub ul,.bub ol{margin:.3em 0;padding-right:1.4em}
+.bub h1,.bub h2,.bub h3{font-size:1.1em;margin:.8em 0 .3em;color:var(--gold2)}
+.bub code{background:#1a2135;padding:1px 6px;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.bub pre{background:#0e1322;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto;direction:ltr;text-align:left}
+.bub pre code{background:none;padding:0}
+.bub table{border-collapse:collapse;margin:.5em 0}.bub td,.bub th{border:1px solid var(--line);padding:4px 10px}
+.tool{margin:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:13.5px;overflow:hidden}
+.tool summary{cursor:pointer;padding:7px 12px;display:flex;gap:8px;align-items:center;list-style:none}
+.tool summary::-webkit-details-marker{display:none}
+.tool .ic{width:18px;text-align:center}
+.tool .nm{color:var(--gold2);font-weight:700}
+.tool .arg{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;unicode-bidi:isolate;flex:1;text-align:right;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.tool pre{margin:0;padding:10px 12px;border-top:1px solid var(--line);max-height:320px;overflow:auto;direction:ltr;text-align:left;font-size:12px;white-space:pre-wrap;word-break:break-word;color:#c9cfdd;background:#0d1220}
+.tool.sub{margin-right:22px;opacity:.9}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid var(--gold);border-top-color:transparent;border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.3}}
+.appr{border:1px solid var(--gold);background:linear-gradient(180deg,#221d10,#15130c);border-radius:14px;padding:12px 14px;margin:8px 0}
+.appr b{color:var(--gold2)}.appr pre{direction:ltr;text-align:left;font-size:12px;max-height:200px;overflow:auto;background:#0d1220;border-radius:8px;padding:8px;white-space:pre-wrap;word-break:break-word}
+.appr .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:6px 16px;cursor:pointer}
+.btn.y{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}.btn.n{color:var(--bad)}
+.note{color:var(--mute);font-size:13px;text-align:center;margin:8px 0}
+.err{color:var(--bad);border:1px solid #5a2630;background:#22121a;border-radius:12px;padding:8px 12px;margin:8px 0;white-space:pre-wrap}
+.think{color:var(--mute);font-size:13.5px;display:flex;gap:8px;align-items:center;margin:8px 0}
+.todos{position:sticky;top:0;z-index:3;margin:0 auto 6px;max-width:860px;padding:0 20px}
+.todos .box{background:#111727;box-shadow:0 8px 24px #0b0f1a;border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:13.5px}
+.todos .t{display:flex;gap:8px;align-items:baseline}.todos .t.completed{color:var(--mute);text-decoration:line-through}.todos .t.in_progress{color:var(--gold2);font-weight:700}
+.comp{position:absolute;bottom:0;left:0;right:0;padding:0 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.main{position:relative}
+.cbox{max-width:860px;margin:0 auto;padding:0 20px}
+.inbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 40px #0008}
+.inbox:focus-within{border-color:#4a3f22}
+.inbox textarea{background:none;border:0;outline:0;resize:none;min-height:26px;max-height:240px;padding:6px 6px 0}
+.bar{display:flex;align-items:center;gap:8px}
+.ibtn{background:none;border:0;cursor:pointer;font-size:19px;padding:2px 6px;color:var(--mute)}
+.ibtn:hover{color:var(--gold2)}
+.send{margin-right:auto;width:38px;height:38px;border-radius:12px;border:0;background:var(--gold);color:#1a1405;font-size:18px;cursor:pointer;font-weight:900}
+.send.stop{background:var(--bad);color:#fff}
+.files{display:flex;gap:6px;flex-wrap:wrap}.files span{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.files span b{cursor:pointer;color:var(--bad);margin-right:6px}
+.empty{text-align:center;margin-top:12vh;color:var(--mute)}
+.empty h2{color:var(--gold2);font-size:28px;margin:0 0 6px;font-family:Inter,Arial,sans-serif;letter-spacing:1px}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:26px auto 0}
+.ideas div{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px;cursor:pointer;text-align:right;color:var(--text);font-size:14px}
+.ideas div:hover{border-color:var(--gold)}
+.drop{position:fixed;inset:0;background:#0b0f1acc;border:3px dashed var(--gold);display:none;align-items:center;justify-content:center;font-size:22px;color:var(--gold2);z-index:9}
+.login{margin:auto;background:var(--panel);border:1px solid var(--line);padding:28px;border-radius:18px;display:flex;flex-direction:column;gap:12px;width:300px}
+.login input{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+@media(max-width:820px){.side{position:fixed;inset:0 0 0 auto;z-index:8;margin-right:-280px;box-shadow:0 0 40px #000}.side.open{margin-right:0}.burger{display:block}.ideas{grid-template-columns:1fr}.pill.hide{display:none}}
+</style>
+</head>
+<body>
+<aside class="side" id="side">
+  <div class="brand"><b>EGENT</b><span>ایجنت یاسین خودرو</span></div>
+  <button class="newbtn" id="newb">+ گفتگوی تازه</button>
+  <div class="sess" id="sess"></div>
+  <div class="sidefoot" id="foot"></div>
+</aside>
+<main class="main">
+  <div class="top">
+    <button class="burger" id="burger">☰</button>
+    <h1 id="title">Egent</h1>
+    <span class="pill hide" id="usage"></span>
+    <select id="mode" title="سطح اجازه">
+      <option value="ask">🛡️ اول بپرس</option>
+      <option value="auto-edit">✏️ فایل‌ها آزاد</option>
+      <option value="auto">⚡ همه‌چیز خودکار</option>
+    </select>
+  </div>
+  <div class="chat" id="chat">
+    <div class="todos" id="todos"></div>
+    <div class="wrap" id="log"></div>
+  </div>
+  <div class="comp"><div class="cbox">
+    <div class="inbox">
+      <div class="files" id="files"></div>
+      <textarea id="in" rows="1" placeholder="چی کار کنم؟ (Enter = ارسال · Shift+Enter = خط جدید)"></textarea>
+      <div class="bar">
+        <button class="ibtn" id="att" title="فایل / عکس / PDF">📎</button>
+        <input type="file" id="fi" multiple hidden>
+        <span class="pill" id="model"></span>
+        <button class="send" id="send">↑</button>
+      </div>
+    </div>
+  </div></div>
+</main>
+<div class="drop" id="drop">فایل‌ها رو اینجا رها کن</div>
+<script>
+const $ = s => document.querySelector(s);
+const H = { 'content-type': 'application/json', 'x-egent': '1' };
+const post = (u, o) => fetch(u, { method: 'POST', headers: H, body: JSON.stringify(o || {}) });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const TL = { read_file: 'خواندن فایل', write_file: 'نوشتن فایل', edit_file: 'ویرایش فایل', list_dir: 'فهرست پوشه', glob: 'پیدا کردن فایل', grep: 'جستجو در فایل‌ها', run_command: 'اجرای دستور', web_search: 'جستجوی وب', web_fetch: 'خواندن صفحه', download_file: 'دانلود', site_status: 'وضعیت سایت', site_list_cars: 'لیست ماشین‌ها', site_get_car: 'اطلاعات ماشین', site_save_car: 'ذخیره ماشین در سایت', site_delete_cars: 'حذف ماشین از سایت', site_upload_image: 'آپلود عکس در سایت', site_blur_image: 'محو کردن بخشی از عکس', site_blog: 'وبلاگ', site_leads: 'درخواست مشتری‌ها', site_settings: 'تنظیمات سایت', site_data_query: 'پرس‌وجوی داده سایت', site_backup: 'بک‌آپ سایت', site_restore_backup: 'برگرداندن بک‌آپ', site_install_update: 'نصب آپدیت روی سایت', build_update_zip: 'ساخت زیپ آپدیت', todo_write: 'برنامه کار', remember: 'به خاطر سپردن', task: 'زیر-ایجنت' };
+const RISK = { edit: 'تغییر فایل روی کامپیوتر', exec: 'اجرای دستور روی کامپیوتر', site: 'تغییر روی سایت زنده' };
+let S = localStorage.getItem('egent.s') || '', es = null, running = false, files = [], cur = null, tools = {}, info = {};
+
+function md(t) {
+  const blocks = []; t = String(t || '').replace(/```(\w*)\n?([\s\S]*?)```/g, (m, l, c) => { blocks.push(c); return `\u0000${blocks.length - 1}\u0000`; });
+  t = esc(t)
+    .replace(/^### (.*)$/gm, '<h3>$1</h3>').replace(/^## (.*)$/gm, '<h2>$1</h2>').replace(/^# (.*)$/gm, '<h1>$1</h1>')
+    .replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  t = t.replace(/((?:^\|.*\|\s*$\n?)+)/gm, tb => { const rows = tb.trim().split('\n').filter(r => !/^\|\s*[-:| ]+\|\s*$/.test(r)); return '<table>' + rows.map(r => '<tr>' + r.replace(/^\||\|$/g, '').split('|').map(c => `<td>${c.trim()}</td>`).join('') + '</tr>').join('') + '</table>'; });
+  t = t.replace(/((?:^\s*[-•*] .*$\n?)+)/gm, l => '<ul>' + l.trim().split('\n').map(x => `<li>${x.replace(/^\s*[-•*] /, '')}</li>`).join('') + '</ul>');
+  t = t.replace(/((?:^\s*\d+[.)] .*$\n?)+)/gm, l => '<ol>' + l.trim().split('\n').map(x => `<li>${x.replace(/^\s*\d+[.)] /, '')}</li>`).join('') + '</ol>');
+  t = t.split(/\n{2,}/).map(p => /^<(h\d|ul|ol|table|pre)/.test(p) ? p : `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+  return t.replace(/\u0000(\d+)\u0000/g, (m, i) => `<pre><code>${esc(blocks[i])}</code></pre>`);
+}
+const argOf = (n, i = {}) => i.path || i.command || i.query || i.url || i.pattern || i.id || i.description || (i.car && (i.car.title || i.car.id)) || (i.post && i.post.title) || i.action || i.expr || i.note || (i.todos ? fa(i.todos.length) + ' مورد' : '') || JSON.stringify(i).slice(0, 120);
+const log = $('#log'), chat = $('#chat');
+const nearBottom = () => chat.scrollHeight - chat.scrollTop - chat.clientHeight < 160;
+let stick = true; chat.addEventListener('scroll', () => { stick = nearBottom(); });
+const down = (force) => { if (force || stick) { chat.scrollTop = chat.scrollHeight; stick = true; } };
+function add(html, cls = '') { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; log.appendChild(d); return d; }
+function addUser(t) { add(`<div class="bub">${esc(t)}</div>`, 'msg user'); }
+function aiBub() { const d = add('<div class="bub"></div>', 'msg ai'); d._t = ''; return d; }
+function toolCard(e, sub) {
+  const d = document.createElement('details'); d.className = 'tool' + (sub ? ' sub' : '');
+  d.innerHTML = `<summary><span class="ic"><span class="spin"></span></span><span class="nm">${esc(TL[e.tool] || e.tool)}</span><span class="arg">${esc(argOf(e.tool, e.input))}</span></summary><pre>${esc(JSON.stringify(e.input, null, 1))}</pre>`;
+  log.appendChild(d); return d;
+}
+function toolDone(d, ok, prev) { if (!d) return; d.querySelector('.ic').innerHTML = ok ? '<span style="color:var(--ok)">✓</span>' : '<span style="color:var(--bad)">✕</span>'; if (prev != null) d.insertAdjacentHTML('beforeend', `<pre>${esc(prev)}</pre>`); }
+function setTodos(t) {
+  $('#todos').innerHTML = t && t.length && t.some(x => x.status !== 'completed') ? `<div class="box">${t.map(x => `<div class="t ${x.status}">${x.status === 'completed' ? '✓' : x.status === 'in_progress' ? '◐' : '○'} <span>${esc(x.content)}</span></div>`).join('')}</div>` : '';
+}
+let thinkEl = null;
+function think(on) { if (thinkEl) { thinkEl.remove(); thinkEl = null; } if (on) { thinkEl = add('<span class="spin"></span> در حال فکر کردن…', 'think'); down(); } }
+function setRunning(r) { running = r; const b = $('#send'); b.textContent = r ? '■' : '↑'; b.classList.toggle('stop', r); if (!r) think(false); loadSessions(); }
+
+function onEvent(e) {
+  const sub = e.sub;
+  switch (e.type) {
+    case 'hello': setRunning(e.running); break;
+    case 'start': setRunning(true); cur = null; break;
+    case 'thinking': if (!sub) think(true); break;
+    case 'text': if (sub) break; think(false); if (!cur) cur = aiBub(); cur._t += e.text; cur.firstChild.innerHTML = md(cur._t); down(); break;
+    case 'turn_end': if (!sub) cur = null; break;
+    case 'tool_start': think(false); cur = sub ? cur : null; tools[e.id] = toolCard(e, sub); down(); break;
+    case 'tool_end': toolDone(tools[e.id], e.ok, e.preview); break;
+    case 'todos': if (!sub) setTodos(e.todos); break;
+    case 'approval': {
+      think(false);
+      const d = add(`<b>اجازه می‌دی؟</b> — ${esc(TL[e.tool] || e.tool)} <span class="pill">${esc(RISK[e.risk] || e.risk)}</span><pre>${esc(e.tool === 'run_command' ? e.input.command : JSON.stringify(e.input, null, 1).slice(0, 3000))}</pre><div class="row"><button class="btn y" data-a="yes">بله</button><button class="btn" data-a="always">همیشه برای این کار</button><button class="btn n" data-a="no">نه</button></div>`, 'appr');
+      d.id = 'ap-' + e.id;
+      d.querySelectorAll('button').forEach(b => b.onclick = () => post('/api/approve', { s: S, id: e.id, ans: b.dataset.a }));
+      down(true); break;
+    }
+    case 'approval_done': { const d = document.getElementById('ap-' + e.id); if (d) d.querySelector('.row').innerHTML = `<span class="pill">${e.ans === 'no' ? 'رد شد' : 'تأیید شد'}</span>`; break; }
+    case 'notice': add(esc(e.text), 'note'); down(); break;
+    case 'usage': { const k = n => n < 1000 ? fa(n) : fa((n / 1000).toFixed(n < 10000 ? 1 : 0)) + 'k'; $('#usage').textContent = `${k(e.usage.input)} ورودی · ${k(e.usage.output)} خروجی`; break; }
+    case 'error': think(false); add(esc(e.text), 'err'); down(true); break;
+    case 'stopped': add('⏹ متوقف شد', 'note'); break;
+    case 'idle': setRunning(false); break;
+  }
+}
+
+function connect() {
+  if (es) es.close();
+  es = new EventSource('/api/stream?s=' + encodeURIComponent(S));
+  es.onmessage = m => onEvent(JSON.parse(m.data));
+}
+async function openSession(id) {
+  S = id; localStorage.setItem('egent.s', S); log.innerHTML = ''; tools = {}; cur = null; setTodos([]);
+  const r = await (await fetch('/api/session?s=' + encodeURIComponent(S))).json();
+  $('#title').textContent = r.title || 'گفتگوی تازه'; $('#mode').value = r.mode;
+  if (!r.messages.length) empty();
+  for (const m of r.messages) {
+    if (m.k === 'user') { if (!/^Continue exactly/.test(m.text)) addUser(m.text.replace(/\n\n\[Attached files[\s\S]*$/, '').replace(/^\[Summary of the earlier[\s\S]*/, '📝 خلاصهٔ بخش قبلی گفتگو')); }
+    else if (m.k === 'ai') { const d = aiBub(); d.firstChild.innerHTML = md(m.text); }
+    else { const d = toolCard(m); if ('ok' in m) toolDone(d, m.ok, m.preview); else toolDone(d, false); }
+  }
+  setTodos(r.todos); down(true); connect(); loadSessions();
+  $('#side').classList.remove('open');
+}
+function empty() {
+  const ideas = ['وضعیت سایت رو چک کن و بگو چندتا ماشین و درخواست مشتری داریم', 'ماشین‌هایی که بیش از ۳۰ روزه توی سایت هستن رو لیست کن', 'یک مقاله سئو دربارهٔ خرید لندکروزر از دبی بنویس و پیش‌نویس کن', 'قیمت‌های تویوتا توی سایت رو با دوبیزل مقایسه کن'];
+  add(`<div class="empty"><h2>EGENT</h2><div>ایجنت هوشمند یاسین خودرو — ماشین اضافه می‌کنه، سایت رو مدیریت می‌کنه، کد می‌نویسه، تحقیق می‌کنه.</div><div class="ideas">${ideas.map(i => `<div>${i}</div>`).join('')}</div></div>`).querySelectorAll('.ideas div').forEach(d => d.onclick = () => { $('#in').value = d.textContent; send(); });
+}
+async function loadSessions() {
+  const L = await (await fetch('/api/sessions')).json();
+  $('#sess').innerHTML = L.map(s => `<div class="si ${s.id === S ? 'on' : ''}" data-id="${esc(s.id)}">${s.running ? '<span class="dot"></span>' : ''}<span>${esc(s.title || 'گفتگو')}</span><span class="x" data-del="${esc(s.id)}">✕</span></div>`).join('');
+  $('#sess').querySelectorAll('.si').forEach(d => d.onclick = async ev => {
+    if (ev.target.dataset.del) { if (confirm('این گفتگو پاک بشه؟')) { await post('/api/delete', { s: ev.target.dataset.del }); if (ev.target.dataset.del === S) newChat(); else loadSessions(); } return; }
+    openSession(d.dataset.id);
+  });
+}
+async function newChat() { const r = await (await post('/api/new')).json(); openSession(r.id); }
+async function send() {
+  if (running) { post('/api/stop', { s: S }); return; }
+  const t = $('#in').value.trim(); if (!t && !files.length) return;
+  if (log.querySelector('.empty')) log.innerHTML = '';
+  addUser(t + (files.length ? '\n📎 ' + files.map(f => f.name).join('، ') : ''));
+  const r = await post('/api/chat', { s: S, text: t, files: files.map(f => f.path) });
+  if (!r.ok) { add(r.status === 409 ? 'هنوز کار قبلی تموم نشده' : 'خطا ' + r.status, 'err'); return; }
+  $('#in').value = ''; files = []; drawFiles(); grow(); down(true);
+  if ($('#title').textContent === 'گفتگوی تازه') $('#title').textContent = t.slice(0, 60);
+}
+async function upload(list) {
+  for (const f of list) {
+    const tag = { name: f.name, path: '', up: true }; files.push(tag); drawFiles();
+    const r = await fetch('/api/upload?name=' + encodeURIComponent(f.name), { method: 'POST', headers: { 'x-egent': '1' }, body: f });
+    if (r.ok) { tag.path = (await r.json()).path; tag.up = false; } else files = files.filter(x => x !== tag);
+    drawFiles();
+  }
+}
+function drawFiles() { $('#files').innerHTML = files.map((f, i) => `<span>${f.up ? '⏳ ' : ''}${esc(f.name)}<b data-i="${i}">✕</b></span>`).join(''); $('#files').querySelectorAll('b').forEach(b => b.onclick = () => { files.splice(+b.dataset.i, 1); drawFiles(); }); }
+function grow() { const t = $('#in'); t.style.height = 'auto'; t.style.height = Math.min(240, t.scrollHeight) + 'px'; }
+
+$('#in').addEventListener('input', grow);
+$('#in').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
+$('#in').addEventListener('paste', e => { const f = [...e.clipboardData.files]; if (f.length) { e.preventDefault(); upload(f); } });
+$('#send').onclick = send; $('#newb').onclick = newChat;
+$('#att').onclick = () => $('#fi').click(); $('#fi').onchange = e => { upload([...e.target.files]); e.target.value = ''; };
+$('#mode').onchange = e => post('/api/mode', { s: S, mode: e.target.value });
+$('#burger').onclick = () => $('#side').classList.toggle('open');
+let dc = 0;
+addEventListener('dragenter', e => { e.preventDefault(); dc++; $('#drop').style.display = 'flex'; });
+addEventListener('dragleave', () => { if (--dc <= 0) { dc = 0; $('#drop').style.display = 'none'; } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); dc = 0; $('#drop').style.display = 'none'; upload([...e.dataTransfer.files]); });
+
+async function boot() {
+  const r = await fetch('/api/info');
+  if (r.status === 401) {
+    document.body.innerHTML = '<form class="login"><b style="color:var(--gold2);font-size:20px">EGENT</b><input type="password" placeholder="رمز پنل" autofocus><button class="btn y">ورود</button></form>';
+    document.querySelector('form').onsubmit = async e => { e.preventDefault(); const ok = (await post('/api/login', { p: document.querySelector('input').value })).ok; if (ok) location.reload(); else alert('رمز اشتباهه'); };
+    return;
+  }
+  info = await r.json();
+  $('#model').textContent = info.model;
+  $('#foot').innerHTML = `مدل: <i>${esc(info.model)}</i><br>سایت: <i>${info.siteReady ? '✓ وصل' : '✕ رمز سایت در .env نیست'}</i><br>سورس سایت: <i>${info.repo ? '✓' : '—'}</i>${info.keyReady ? '' : '<br><span style="color:var(--bad)">کلید API در .env نیست</span>'}`;
+  if (S) openSession(S); else newChat();
+}
+boot();
+</script>
+</body>
+</html>
