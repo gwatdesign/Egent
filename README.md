@@ -16,6 +16,32 @@
 
 هر تغییر روی سایت زنده قبلش یک بک‌آپ در پوشهٔ `backups/` می‌گیره، پس همیشه قابل برگشته.
 
+## تست روی گیت‌هاب — بدون API، بدون نصب
+GitHub Codespaces یک کامپیوتر ابری رایگان می‌ده (ماهانه چند ده ساعت). Egent اونجا با یک مدل هوش مصنوعی **محلی** (Ollama) اجرا می‌شه — هیچ کلید API لازم نیست.
+1. توی صفحهٔ مخزن: **Code → Codespaces → ⋯ → New with options** → Machine type: **4-core / 16GB** → Create.
+2. صبر کن تا نصب تموم بشه (بار اول ۵ تا ۱۰ دقیقه — Ollama و مدل `qwen3:8b` دانلود می‌شن).
+3. پنل خودش باز می‌شه؛ اگه نشد: تب **PORTS** پایین صفحه → روی 🌐 کنار پورت **3737** بزن.
+> روی Codespaces کارت گرافیک نیست، پس جواب‌ها کند هستن (برای تست کافیه). برای سرعت واقعی روی یک سیستم با کارت گرافیک اجرا کن 👇
+> بعد از تست، Codespace رو از github.com/codespaces متوقف کن تا ساعت رایگانت مصرف نشه.
+
+## اجرا روی سیستم قوی — آفلاین، بدون API
+1. [Ollama](https://ollama.com/download) رو نصب کن و یک مدل بگیر (هرچی کارت گرافیک قوی‌تر، مدل بزرگ‌تر):
+   ```bash
+   ollama pull qwen3:32b        # کارت ۲۴ گیگ (RTX 3090/4090) یا مک M با رم ۳۲ گیگ به بالا
+   ollama pull qwen3:14b        # کارت ۱۲ تا ۱۶ گیگ
+   ollama pull qwen3:8b         # کارت ۸ گیگ
+   ```
+2. در `.env` بنویس:
+   ```
+   PROVIDER=openai
+   BASE_URL=http://localhost:11434/v1
+   API_KEY=ollama
+   MODEL=qwen3:32b
+   CONTEXT_LIMIT=30000
+   ```
+   و قبل از اجرای Ollama متغیر `OLLAMA_CONTEXT_LENGTH=32768` رو بذار تا حافظهٔ مدل کافی باشه.
+3. `node bin/egent.js web`
+
 ## نصب (یک بار)
 1. **Node.js** نسخهٔ ۲۲ یا بالاتر رو از [nodejs.org](https://nodejs.org) نصب کن.
 2. این مخزن رو دانلود کن (Code → Download ZIP) یا:
