@@ -1,0 +1,10 @@
+.env
+node_modules/
+workspace/
+sessions/
+backups/
+memory/MEMORY.md
+*.log
+.DS_Store
+ui/fonts/*.ttf
+ui/fonts/*.woff2
