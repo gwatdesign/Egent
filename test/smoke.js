@@ -70,7 +70,7 @@ const send = (res, events) => { res.writeHead(200, { 'content-type': 'text/event
 
 // 3) Agent loop with the scripted model: files, edit, grep, shell, todos, memory, approvals, subagent
 {
-  const cfg = loadConfig({ PROVIDER: 'mock', MODE: 'ask', WORKSPACE: path.join(tmp, 'ws'), SITE_USER: '', SITE_REPO: '' });
+  const cfg = loadConfig({ PROVIDER: 'mock', LITE: '0', BASE_URL: '', MODE: 'ask', WORKSPACE: path.join(tmp, 'ws'), SITE_USER: '', SITE_REPO: '' });
   cfg.sessionsDir = path.join(tmp, 'sessions'); cfg.backupsDir = path.join(tmp, 'backups'); cfg.memoryFile = path.join(tmp, 'MEMORY.md');
   fs.mkdirSync(cfg.sessionsDir, { recursive: true });
   cfg.mockScript = [
