@@ -50,6 +50,8 @@ const agentTools = [
   },
 ];
 
+const LITE_TOOLS = ['read_file', 'write_file', 'edit_file', 'list_dir', 'run_command', 'web_search', 'web_fetch', 'site_status', 'site_list_cars', 'site_get_car', 'site_save_car', 'site_upload_image', 'site_blog', 'todo_write', 'remember'];
+
 export const ALL_TOOLS = [...fileTools, ...shellTools, ...webTools, ...siteTools, ...projectTools, ...agentTools];
 
 const estimate = msgs => Math.round(JSON.stringify(msgs).replace(/"data":"[A-Za-z0-9+/=]{200,}"/g, '"data":"' + 'x'.repeat(6000) + '"').length / 3.2);
@@ -63,7 +65,8 @@ export class Agent {
     this.depth = depth; this.persist = persist; this.model = model;
     this.mode = cfg.mode;
     this.allowAlways = new Set();
-    this.tools = depth >= 2 ? ALL_TOOLS.filter(t => t.name !== 'task') : depth ? ALL_TOOLS.filter(t => t.name !== 'task') : ALL_TOOLS;
+    this.tools = depth ? ALL_TOOLS.filter(t => t.name !== 'task') : ALL_TOOLS;
+    if (cfg.lite) this.tools = this.tools.filter(t => LITE_TOOLS.includes(t.name)).map(t => ({ ...t, description: t.description.split(/(?<=\.)\s/)[0] }));
     this.todos = [];
     this.usage = { input: 0, output: 0 };
     this.session = session || { id: newId(), title: '', created: Date.now(), messages: [] };

@@ -1,3 +1,5 @@
+import http from 'node:http';
+import { Readable } from 'node:stream';
 // Minimal Server-Sent-Events reader for fetch() responses.
 export async function* readSSE(res, signal) {
   const reader = res.body.getReader();
@@ -34,12 +36,32 @@ export class ApiError extends Error {
   }
 }
 
+// Local servers (Ollama / LM Studio) can take many minutes before the first byte on a CPU,
+// and fetch() gives up after 5 minutes — so talk to them with node:http and no timeout.
+const isLocal = u => /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/)/.test(u);
+function localFetch(url, opts) {
+  return new Promise((resolve, reject) => {
+    const req = http.request(url, { method: opts.method || 'GET', headers: opts.headers, timeout: 0 }, res => {
+      resolve({
+        ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode,
+        headers: { get: k => { const v = res.headers[k.toLowerCase()]; return Array.isArray(v) ? v.join(', ') : v ?? null; } },
+        body: Readable.toWeb(res),
+        text: async () => { let t = ''; for await (const c of res) t += c; return t; },
+      });
+    });
+    req.on('error', reject);
+    opts.signal?.addEventListener('abort', () => { req.destroy(); reject(new DOMException('Aborted', 'AbortError')); }, { once: true });
+    if (opts.body) req.write(opts.body);
+    req.end();
+  });
+}
+
 // fetch with retries for rate limits / overload / network hiccups
 export async function fetchRetry(url, opts, { tries = 5, onRetry } = {}) {
   let last;
   for (let a = 0; a < tries; a++) {
     try {
-      const res = await fetch(url, opts);
+      const res = isLocal(url) ? await localFetch(url, opts) : await fetch(url, opts);
       if (res.ok) return res;
       const body = await res.text().catch(() => '');
       last = new ApiError(res.status, body);

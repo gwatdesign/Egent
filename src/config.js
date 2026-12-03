@@ -55,6 +55,9 @@ export function loadConfig(overrides = {}) {
     platform: `${os.platform()} ${os.release()}`,
   };
   if (!['ask', 'auto-edit', 'auto'].includes(cfg.mode)) cfg.mode = 'ask';
+  // LITE = short prompt + fewer tools, for small local models (auto-on for localhost models)
+  const lite = String(g('LITE', '')).toLowerCase();
+  cfg.lite = lite ? /^(1|true|on|yes)$/.test(lite) : /localhost|127\.0\.0\.1/.test(cfg.baseUrl);
   if (cfg.siteRepo) cfg.siteRepo = path.resolve(ROOT, cfg.siteRepo.replace(/^~(?=$|[\/])/, os.homedir()));
   for (const d of [cfg.workspace, cfg.sessionsDir, cfg.backupsDir, path.dirname(cfg.memoryFile)]) fs.mkdirSync(d, { recursive: true });
   return cfg;

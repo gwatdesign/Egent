@@ -2,7 +2,7 @@
 # Runs once when the Codespace is created: installs Ollama, downloads a local model, writes .env.
 set -e
 cd "$(dirname "$0")/.."
-MODEL="${EGENT_LOCAL_MODEL:-qwen3:8b}"
+MODEL="${EGENT_LOCAL_MODEL:-qwen3:4b}"
 
 if ! command -v ollama >/dev/null; then
   echo "▶ Installing Ollama…"

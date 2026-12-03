@@ -5,7 +5,7 @@
   "containerEnv": {
     "OLLAMA_CONTEXT_LENGTH": "32768",
     "OLLAMA_KEEP_ALIVE": "-1",
-    "EGENT_LOCAL_MODEL": "qwen3:8b"
+    "EGENT_LOCAL_MODEL": "qwen3:4b"
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
   "postStartCommand": "bash .devcontainer/start.sh",
